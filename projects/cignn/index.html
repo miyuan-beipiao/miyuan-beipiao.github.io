@@ -1,1 +1,133 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CiGNN: Conservation-informed Graph Learning for Spatiotemporal Dynamics Prediction, KDD 2025.">
+  <title>CiGNN | KDD 2025</title>
+  <style>
+    :root { --ink:#1e293b; --muted:#586579; --blue:#185b9d; --line:#e2e8f0; --soft:#f5f8fc; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:#fff; line-height:1.65; }
+    a { color:var(--blue); text-decoration:none; } a:hover { text-decoration:underline; }
+    a:focus-visible,button:focus-visible { outline:3px solid #76a9e0; outline-offset:4px; }
+    .top { max-width:1100px; margin:auto; padding:20px 26px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; font-size:14px; }
+    .nav { display:flex; flex-wrap:wrap; gap:20px; }
+    main { max-width:1000px; margin:auto; padding:0 26px 64px; }
+    header { text-align:center; padding:45px 0 36px; }
+    .venue { color:var(--blue); font-size:15px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; }
+    h1 { font-size:clamp(30px,4.6vw,48px); line-height:1.16; letter-spacing:-1.2px; margin:16px auto 24px; max-width:920px; }
+    .authors { font-size:19px; line-height:1.9; max-width:850px; margin:auto; }
+    .note { color:var(--muted); font-size:14px; margin:10px 0; }
+    .links { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:24px 0 0; }
+    .button { background:#263548; color:white; display:inline-block; padding:9px 20px; border-radius:24px; font-size:14px; font-weight:600; }
+    .button:hover { background:var(--blue); text-decoration:none; }
+    section { padding:30px 0; border-top:1px solid var(--line); scroll-margin-top:20px; }
+    h2 { font-size:29px; text-align:center; line-height:1.25; margin:0 0 22px; }
+    h3 { font-size:17px; line-height:1.4; margin:0 0 8px; }
+    p { margin:0 0 15px; } .prose { max-width:850px; margin:0 auto; }
+    .lead { font-size:20px; text-align:center; max-width:780px; margin:0 auto 24px; }
+    .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:22px 0; }
+    .card { background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:20px; }
+    .card p { font-size:15px; margin:0; color:var(--muted); }
+    figure { margin:22px auto; text-align:center; } figure img { display:block; max-width:100%; height:auto; margin:auto; }
+    figcaption { margin:10px auto 0; color:var(--muted); font-size:14px; }
+    .equation { overflow:auto; text-align:center; font-family:Georgia,serif; font-size:clamp(17px,3vw,23px); background:var(--soft); padding:20px; border-radius:8px; margin:20px auto; }
+    .pipeline { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; margin:20px 0; }
+    .stage { padding:12px 14px; background:var(--soft); border:1px solid var(--line); border-radius:8px; font-size:14px; font-weight:600; }
+    .arrow { color:var(--muted); } .caption { text-align:center; font-size:13px; color:var(--muted); }
+    .table-wrap { overflow-x:auto; } table { width:100%; border-collapse:collapse; font-size:15px; }
+    th,td { text-align:left; padding:12px; border-bottom:1px solid var(--line); } th { background:var(--soft); }
+    .bib-head { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .bib-head h2 { margin:0; text-align:left; }
+    button { font:inherit; background:white; border:1px solid var(--line); border-radius:6px; padding:6px 14px; cursor:pointer; color:var(--blue); }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:13px; background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:20px; }
+    footer { border-top:1px solid var(--line); text-align:center; padding:24px; color:var(--muted); font-size:14px; }
+    @media(max-width:650px) { .cards { grid-template-columns:1fr; } header { padding-top:25px; } .authors { font-size:16px; } main { padding-left:18px; padding-right:18px; } .top { padding:16px 18px; } }
+  </style>
+</head>
+<body>
+  <nav class="top" aria-label="Project navigation">
+    <a href="../../">&larr; Yuan Mi's Homepage</a>
+    <div class="nav"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Experiments</a><a href="#bibtex">BibTeX</a></div>
+  </nav>
+  <main>
+    <header>
+      <div class="venue">ACM SIGKDD 2025</div>
+      <h1>Conservation-informed Graph Learning for Spatiotemporal Dynamics Prediction</h1>
+      <div class="authors"><strong><a href="../../">Yuan Mi</a></strong>, Pu Ren, Hongteng Xu, Hongsheng Liu, Zidong Wang, Yike Guo, Ji-Rong Wen, Hao Sun<sup>*</sup>, Yang Liu<sup>*</sup></div>
+      <p class="note">* Corresponding authors</p>
+      <div class="links">
+        <a class="button" href="https://doi.org/10.1145/3690624.3709244" target="_blank" rel="noopener noreferrer">Paper</a>
+        <a class="button" href="https://arxiv.org/abs/2412.20962" target="_blank" rel="noopener noreferrer">arXiv</a>
+        <a class="button" href="https://arxiv.org/pdf/2412.20962" target="_blank" rel="noopener noreferrer">PDF</a>
+        <a class="button" href="https://github.com/intell-sci-comput/CiGNN" target="_blank" rel="noopener noreferrer">Code &amp; Data</a>
+        <a class="button" href="#bibtex">BibTeX</a>
+      </div>
+    </header>
+    <section aria-label="Overview">
+      <p class="lead"><strong>CiGNN</strong> integrates conservation-inspired inductive biases into graph learning for complex spatiotemporal systems.</p>
+      <!-- Add the original Figure 1 as assets/architecture.png to display it automatically. -->
+      <figure hidden data-optional-figure><img data-src="assets/architecture.png" alt="CiGNN architecture from the paper"><figcaption>Overview of the CiGNN architecture (Figure 1 in the paper).</figcaption></figure>
+      <div class="pipeline" aria-label="Simplified conceptual pipeline">
+        <span class="stage">Physical states</span><span class="arrow">→</span><span class="stage">Multi-mesh &amp; Encoder</span><span class="arrow">→</span><span class="stage">SymMPNN &amp; Time Block</span><span class="arrow">→</span><span class="stage">Decoder &amp; Prediction</span>
+      </div>
+      <p class="caption">Simplified conceptual overview, not the original paper figure.</p>
+    </section>
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <div class="prose"><p>Learning the evolution of physical systems from sparse observations is difficult when the governing physics is only partially known or the spatial domain is irregular. CiGNN addresses this challenge with an end-to-end graph learning framework informed by general conservation principles. Its message-passing mechanism distinguishes conservative fluxes from source-like effects, while multiscale spatial representations and latent temporal integration support long-horizon prediction. Evaluation on numerical simulations and real-world observations demonstrates the potential of this approach across diverse geometries and dynamical systems.</p><p class="note">Project summary. See the <a href="https://arxiv.org/abs/2412.20962">paper</a> for the original abstract.</p></div>
+    </section>
+    <section id="method">
+      <h2>Method</h2>
+      <div class="prose"><p>We use the structure of a conservation law with a source term to motivate the graph operator:</p></div>
+      <div class="equation" aria-label="Partial derivative of u with respect to time plus divergence of flux equals source">∂u/∂t + ∇ · F(u) = s(u; x, t)</div>
+      <div class="cards">
+        <article class="card"><h3>Conservation-informed SymMPNN</h3><p>Symmetric and skew-symmetric edge interactions represent source-like effects and conservative exchanges in latent space.</p></article>
+        <article class="card"><h3>Multi-mesh Spatial Learning</h3><p>Hierarchical mesh connections capture both local interactions and longer-range spatial relationships.</p></article>
+        <article class="card"><h3>Latent Temporal Marching</h3><p>Learned integration of intermediate features supports stable autoregressive prediction.</p></article>
+      </div>
+    </section>
+    <section id="results">
+      <h2>Experiments</h2>
+      <div class="prose"><p>CiGNN is evaluated on four dynamical systems, spanning synthetic PDE benchmarks and real-world hydrological observations. Comparisons include DeepONet, FNO, MeshGraphNet and MP-PDE, where applicable.</p></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Dataset</th><th scope="col">Spatial domain</th><th scope="col">Data type</th></tr></thead><tbody>
+      <tr><td>2D Burgers</td><td>Regular square</td><td>Numerical simulation</td></tr>
+      <tr><td>3D Gray-Scott reaction-diffusion</td><td>Regular cube</td><td>Numerical simulation</td></tr>
+      <tr><td>2D Flow past a cylinder</td><td>Irregular mesh</td><td>Numerical simulation</td></tr>
+      <tr><td>Black Sea</td><td>Irregular domain</td><td>Hydrological observations</td></tr>
+      </tbody></table></div>
+      <!-- Add your original paper figures using the indicated names. -->
+      <figure hidden data-optional-figure><img data-src="assets/results.png" alt="CiGNN prediction and error visualizations"><figcaption>Prediction snapshots and error distributions from the paper.</figcaption></figure>
+      <figure hidden data-optional-figure><img data-src="assets/black-sea.png" alt="Black Sea prediction results"><figcaption>Black Sea hydrological prediction.</figcaption></figure>
+      <p class="note" style="margin-top:18px">Full quantitative results, ablation studies and visualizations are available in the <a href="https://arxiv.org/pdf/2412.20962">paper</a>.</p>
+    </section>
+    <section id="bibtex">
+      <div class="bib-head"><h2>BibTeX</h2><button id="copy" type="button">Copy</button></div>
+      <pre id="citation">@inproceedings{mi2025cignn,
+  title     = {Conservation-informed Graph Learning for Spatiotemporal Dynamics Prediction},
+  author    = {Mi, Yuan and Ren, Pu and Xu, Hongteng and Liu, Hongsheng and Wang, Zidong and Guo, Yike and Wen, Ji-Rong and Sun, Hao and Liu, Yang},
+  booktitle = {Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1},
+  year      = {2025},
+  pages     = {1056--1067},
+  doi       = {10.1145/3690624.3709244}
+}</pre>
+    </section>
+  </main>
+  <footer>CiGNN · KDD 2025 &nbsp; | &nbsp; <a href="../../">Back to academic homepage</a></footer>
+  <script>
+    document.querySelectorAll('[data-optional-figure]').forEach(figure => {
+      const img = figure.querySelector('img');
+      img.addEventListener('load', () => { figure.hidden = false; });
+      img.addEventListener('error', () => { figure.hidden = true; });
+      img.src = img.dataset.src;
+    });
+    document.getElementById('copy').addEventListener('click', async function () {
+      const citation = document.getElementById('citation');
+      try { await navigator.clipboard.writeText(citation.textContent); this.textContent = 'Copied!'; }
+      catch { const range = document.createRange(); range.selectNodeContents(citation); const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range); this.textContent = 'Selected — copy manually'; }
+    });
+  </script>
+</body>
+</html>
