@@ -127,6 +127,17 @@
         isolation: isolate;
         overflow: hidden;
       }
+      /* 鼠标悬停效果，让访问者知道这个图片可以点击 */
+      .project-thumbnail {
+          cursor: pointer;
+          transition: transform 0.25s ease,
+                      box-shadow 0.25s ease;
+      }
+      
+      .project-thumbnail:hover {
+          transform: scale(1.04);
+          box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      }
     </style>
   </head>
   <body>
@@ -225,7 +236,9 @@
           <div class="papers">
             <article class="paper" data-tags="graph physics lead" id="paper-kdd2026">
               <div class="paper-thumb">
-                <img alt="Abstract topic illustration" loading="lazy" src="assets/img/graph.svg"/>
+                <a href="./projects/cefegnn/" target="_blank" rel="noopener noreferrer" title="View CeFeGNN Project Page">
+                <img src="assets/img/graph.svg" loading="lazy"class="project-thumbnail" >
+                </a>
                 <span>KDD 2026</span>
               </div>
               <div class="paper-info">
